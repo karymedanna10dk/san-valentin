@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Majo</title>
+
+<!-- Tipografías -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fff6fa, #f3dce6);
+  font-family: 'Montserrat', sans-serif;
+  color: #4a2c3a;
+  overflow: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.fade {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: rgba(255,255,255,0.85);
+  padding: 55px 45px;
+  border-radius: 30px;
+  max-width: 600px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 3.1em;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 2em;
+  margin-top: 35px;
+}
+
+p {
+  font-size: 1.15em;
+  line-height: 1.8;
+}
+
+.buttons {
+  margin-top: 40px;
+  position: relative;
+}
+
+button {
+  font-family: 'Montserrat', sans-serif;
+  padding: 15px 42px;
+  font-size: 1em;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#yesBtn {
+  background: #b21f5b;
+  color: white;
+}
+
+#noBtn {
+  background: #f0c4d6;
+  color: #4a2c3a;
+  position: absolute;
+}
+
+/* Corazones */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  color: rgba(178,31,91,0.35);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.5; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+.countdown {
+  margin-top: 30px;
+  font-size: 1.4em;
+  letter-spacing: 1px;
+  color: #b21f5b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div class="container fade" id="screen1">
+  <div class="card">
+    <h1>Majo</h1>
+    <p>
+      Hay amores que se sienten seguros.<br>
+      Otros que se sienten intensos.<br><br>
+      El nuestro se siente como hogar,
+      y como todo lo que quiero cuidar.
+    </p>
+
+    <h2>¿Quieres ser mi San Valentín?</h2>
+
+    <div class="buttons">
+      <button id="yesBtn">Sí</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="container hidden fade" id="screen2">
+  <div class="card">
+    <h1>Invitación</h1>
+    <p>
+      Majo,<br><br>
+      Estás invitada a una cena virtual por FaceTime
+      con la mujer que te elige todos los días,
+      incluso en la distancia.
+    </p>
+
+    <p>
+      14 de febrero<br>
+      9:00 pm<br>
+      FaceTime
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <p style="margin-top:30px;">
+      Prometo una noche tranquila,
+      miradas largas,
+      y un amor que siempre encuentra la forma.
+    </p>
+  </div>
+</div>
+
+<script>
+/* BOTONES */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+
+/* Posición inicial del No */
+noBtn.style.top = "0px";
+noBtn.style.left = "140px";
+
+/* El No huye */
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200;
+  const y = Math.random() * 80;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* EL SÍ FUNCIONA */
+yesBtn.addEventListener("click", () => {
+  screen1.classList.add("hidden");
+  screen2.classList.remove("hidden");
+});
+
+/* Corazones */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}, 700);
+
+/* Cuenta regresiva */
+const targetDate = new Date("February 14, 2026 21:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    countdown.innerHTML = "La cita ha comenzado";
+    return;
+  }
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  countdown.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+}, 1000);
+</script>
+
+</body>
+</html>
